@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>调优对比图</title>
+</head>
+<body>
+    <script src="../js/echarts.min.js"></script>
+
+
+    <div class="chart1" style="width: 600px;height: 400px;"></div>
+    <div class="chart2" style="width: 600px;height: 400px;"></div>
+    <div class="chart3" style="width: 600px;height: 400px;"></div>
+
+
+
+    <script>
+
+        // 初始化 chart1
+        var chart1 = echarts.init(document.querySelector('.chart1'));
+
+        // 配置图表的选项
+        var option1 = {
+            title: {
+                text: 'TPE算法'
+            },
+            tooltip: {
+                trigger: 'axis'
+            },
+            legend: {
+                data: ['TPE算法', '原始'], // 图例名称对应series的name
+                top: '10%' // 控制图例的位置
+            },
+            color: ['#FF5733', '#33B5E5'], // 设置鲜艳的颜色
+            xAxis: {
+                type: 'category',
+                data: [0, 20, 40, 60, 80, 100, 120, 140],
+                boundaryGap: false, // 使曲线从坐标轴开始
+                axisLabel: {
+                    formatter: function (value, index) {
+                        // 仅在第一个刻度处隐藏 0
+                        return index === 0 ? '' : value;
+                    }
+                }
+            },
+            yAxis: {
+                type: 'value',
+                axisLine: { // 显示纵坐标轴线
+                    show: true
+                },
+            },
+            series: [
+                {
+                    data: [12959, 14232, 18247, 24744, 28542, 39292, 38842, 39234],
+                    type: 'line',
+                    smooth: true, // 平滑曲线
+                    name: 'TPE算法',
+                    lineStyle: {
+                        width:2
+                    }
+                },
+                {
+                    data: [12030, 11980, 12150, 11870, 12020, 12100, 11990, 12040],
+                    type: 'line',
+                    smooth: true, // 平滑曲线
+                    name: '原始',
+                    lineStyle: {
+                        width:2
+                    }
+                }
+            ],
+            toolbox: {
+                feature: {
+                    saveAsImage: {
+                        show: true, // 显示保存为图片的按钮
+                        title: '下载图表', // 按钮的提示文字
+                        type: 'png', // 可以选择 'png' 或 'jpeg'
+                        pixelRatio: 2 // 图片的清晰度
+                    }
+                }
+            }
+        };
+
+        // 设置 chart1 的配置项
+        chart1.setOption(option1);
+
+    </script>
+
+
+</body>
+</html>
